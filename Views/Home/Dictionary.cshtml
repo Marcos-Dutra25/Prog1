@@ -1,0 +1,36 @@
+﻿@model IDictionary<int, string>
+
+<h2>Notas dos Alunos</h2>
+
+<form method="get" asp-controller="Home" asp-action="Dictionary">
+    <div class="form-group">
+        <label for="data">Insira nomes e notas (um por linha ou separados por ponto-e-vírgula):</label>
+        <textarea class="form-control" id="data" name="data" rows="4" placeholder="Ex.: Ana:8.5;Joao:6.0;Carlos:4.2"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(ViewBag.Report as string))
+{
+    <h3>Relatório</h3>
+    <pre>@(ViewBag.Report as string)</pre>
+}
+
+<h3>Lista de Alunos</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Aluno - Nota</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Key</td>
+                <td>@item.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
